@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EE439 — 32-Channel DWDM Interactive Analytical Companion</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0c4a6e 0%, #1e293b 100%);
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.94rem; }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--warn);
+      color: #fde68a;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .control { margin-bottom: 14px; }
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .control span.val { color: var(--accent); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    select, input[type="checkbox"] { cursor: pointer; }
+    select {
+      width: 100%;
+      padding: 8px;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .num { font-size: 1.35rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi .sub { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
+    .alerts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .alert {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border-left: 4px solid;
+    }
+    .alert.ok { background: rgba(34, 197, 94, 0.12); border-color: var(--good); color: #bbf7d0; }
+    .alert.warn { background: rgba(245, 158, 11, 0.14); border-color: var(--warn); color: #fde68a; }
+    .alert.danger { background: rgba(239, 68, 68, 0.16); border-color: var(--danger); color: #fecaca; }
+    .table-wrap {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #263449; }
+    th {
+      position: sticky;
+      top: 0;
+      background: #0f172a;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    tr.highlight { background: rgba(56, 189, 248, 0.16); font-weight: 600; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn.secondary { background: #334155; }
+    .btn.secondary:hover { background: #475569; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EE439: 32-Channel DWDM Analytical Design &amp; Verification Dashboard</h1>
+    <p>Interactive ITU-T G.694.1 Grid, EDFA Gain Matching, Analytical OSNR, and Chromatic Dispersion / DCF Planner</p>
+    <span class="badge">ANALYTICAL / THEORETICAL REFERENCE ONLY — Cross-check against your real OptiSystem simulation</span>
+  </header>
+
+  <div class="container">
+    <aside class="panel">
+      <h2>Design Parameters</h2>
+      <div class="presets">
+        <button class="btn" onclick="applyPreset('baseline10g')">Baseline: 10G / 50 km</button>
+        <button class="btn secondary" onclick="applyPreset('longhaul10g')">10G / 200 km + DCF</button>
+        <button class="btn secondary" onclick="applyPreset('bad40g')">40G / 50 km (No DCF!)</button>
+        <button class="btn secondary" onclick="applyPreset('good40g')">40G / 50 km + DCF</button>
+      </div>
+
+      <div class="control">
+        <label>Bit Rate per Channel <span class="val" id="vBitrate">10 Gbps</span></label>
+        <select id="bitrate" onchange="update()">
+          <option value="10" selected>10 Gbps (Recommended Baseline)</option>
+          <option value="20">20 Gbps</option>
+          <option value="40">40 Gbps (Requires DCF!)</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label>Tx Output Power per Channel <span class="val" id="vPower">0.0 dBm</span></label>
+        <input id="power" type="range" min="-8" max="10" step="0.5" value="0" oninput="update()" />
+      </div>
+
+      <div class="control">
+        <label>SMF Span Length <span class="val" id="vLength">50 km</span></label>
+        <input id="length" type="range" min="10" max="120" step="5" value="50" oninput="update()" />
+      </div>
+
+      <div class="control">
+        <label>Loop Control Spans (N) <span class="val" id="vSpans">1 span</span></label>
+        <input id="spans" type="range" min="1" max="6" step="1" value="1" oninput="update()" />
+      </div>
+
+      <div class="control">
+        <label>EDFA Noise Figure <span class="val" id="vNf">4.5 dB</span></label>
+        <input id="nf" type="range" min="3.5" max="8.0" step="0.5" value="4.5" oninput="update()" />
+      </div>
+
+      <div class="control">
+        <label>MUX Insertion Loss <span class="val" id="vMux">2.0 dB</span></label>
+        <input id="mux" type="range" min="0" max="5" step="0.5" value="2" oninput="update()" />
+      </div>
+
+      <div class="toggle-row">
+        <input id="useDcf" type="checkbox" onchange="update()" />
+        <label for="useDcf" style="margin:0; cursor:pointer;">Enable Matching DCF per Span (D = -83.75 ps/nm/km, &alpha; = 0.5 dB/km; 60–240 km physical fiber over 1–4 loops)</label>
+      </div>
+
+      <div style="font-size:0.8rem; color: var(--muted);">
+        Fixed ITU-T Grid: <strong>32 channels</strong> (<strong>Extended C-band</strong>, ~1528–1552.5 nm), Start = <strong>193.1 THz</strong>, Spacing = <strong>100 GHz</strong> (Total BW = 3.1 THz, SMF &alpha; = 0.2 dB/km, D = 16.75 ps/nm&middot;km; post-EDFA DEMUX = 2 dB + Connector Margin = 1 dB).
+      </div>
+    </aside>
+
+    <main style="display:flex; flex-direction:column; gap:18px;">
+      <section class="panel">
+        <h2>Analytical Link Budget &amp; Physics Sanity Check</h2>
+        <div class="alerts" id="alerts"></div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+
+      <section class="panel">
+        <h2>ITU-T G.694.1 32-Channel Extended C-band Grid (Highlighted: Ch 1, Ch 16 [Center Pair Ch 16–17], Ch 32)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ch #</th>
+                <th>Frequency (THz)</th>
+                <th>Wavelength (nm)</th>
+                <th>Local D (ps/nm&middot;km)</th>
+                <th>Total Uncomp. D (ps/nm)</th>
+                <th>Role</th>
+              </tr>
+            </thead>
+            <tbody id="gridBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const C = 299792458.0;
+    const H = 6.62607015e-34;
+    const B_REF = 12.5e9; // 0.1 nm reference bandwidth
+    const N_CH = 32;
+    const F_START = 193.1;
+    const DF_GHZ = 100.0;
+    const ALPHA_SMF = 0.2;
+    const D_SMF = 16.75;
+    const SLOPE = 0.075;
+    const D_DCF = -83.75;
+    const ALPHA_DCF = 0.5;
+
+    function applyPreset(name) {
+      if (name === 'baseline10g') {
+        document.getElementById('bitrate').value = '10';
+        document.getElementById('power').value = '0';
+        document.getElementById('length').value = '50';
+        document.getElementById('spans').value = '1';
+        document.getElementById('nf').value = '4.5';
+        document.getElementById('mux').value = '2';
+        document.getElementById('useDcf').checked = false;
+      } else if (name === 'longhaul10g') {
+        document.getElementById('bitrate').value = '10';
+        document.getElementById('power').value = '0';
+        document.getElementById('length').value = '50';
+        document.getElementById('spans').value = '4';
+        document.getElementById('nf').value = '4.5';
+        document.getElementById('mux').value = '2';
+        document.getElementById('useDcf').checked = true;
+      } else if (name === 'bad40g') {
+        document.getElementById('bitrate').value = '40';
+        document.getElementById('power').value = '0';
+        document.getElementById('length').value = '50';
+        document.getElementById('spans').value = '1';
+        document.getElementById('nf').value = '4.5';
+        document.getElementById('mux').value = '2';
+        document.getElementById('useDcf').checked = false;
+      } else if (name === 'good40g') {
+        document.getElementById('bitrate').value = '40';
+        document.getElementById('power').value = '0';
+        document.getElementById('length').value = '50';
+        document.getElementById('spans').value = '1';
+        document.getElementById('nf').value = '4.5';
+        document.getElementById('mux').value = '2';
+        document.getElementById('useDcf').checked = true;
+      }
+      update();
+    }
+
+    function update() {
+      const bitrate = parseFloat(document.getElementById('bitrate').value);
+      const pCh = parseFloat(document.getElementById('power').value);
+      const smfLen = parseFloat(document.getElementById('length').value);
+      const spans = parseInt(document.getElementById('spans').value, 10);
+      const nf = parseFloat(document.getElementById('nf').value);
+      const muxLoss = parseFloat(document.getElementById('mux').value);
+      const useDcf = document.getElementById('useDcf').checked;
+
+      document.getElementById('vBitrate').textContent = `${bitrate} Gbps`;
+      document.getElementById('vPower').textContent = `${pCh.toFixed(1)} dBm (Post-MUX: ${(pCh - muxLoss).toFixed(1)} dBm)`;
+      document.getElementById('vLength').textContent = `${smfLen} km`;
+      const dcfKmPreview = useDcf ? Math.abs((D_SMF * smfLen) / D_DCF) : 0;
+      const totalSmf = smfLen * spans;
+      const totalPhysicalKm = (smfLen + dcfKmPreview) * spans;
+      document.getElementById('vSpans').textContent = useDcf
+        ? `${spans} span${spans > 1 ? 's' : ''} (${totalSmf} km SMF | ${totalPhysicalKm.toFixed(0)} km phys.)`
+        : `${spans} span${spans > 1 ? 's' : ''} (${totalSmf} km SMF)`;
+      document.getElementById('vNf').textContent = `${nf.toFixed(1)} dB`;
+      document.getElementById('vMux').textContent = `${muxLoss.toFixed(1)} dB`;
+
+      const centerFreqHz = (F_START + 0.5 * (N_CH - 1) * (DF_GHZ / 1000.0)) * 1e12;
+      const pLaunchCh = pCh - muxLoss;
+      const pTotalTxDbm = pCh + 10 * Math.log10(N_CH);
+      const pTotalLaunchDbm = pLaunchCh + 10 * Math.log10(N_CH);
+      const pTotalLaunchMw = Math.pow(10, pTotalLaunchDbm / 10);
+
+      const dcfKm = useDcf ? Math.abs((D_SMF * smfLen) / D_DCF) : 0;
+      const smfLoss = ALPHA_SMF * smfLen;
+      const dcfLoss = ALPHA_DCF * dcfKm;
+      const spanFiberLoss = smfLoss + dcfLoss;
+      // In-loop EDFA gain compensates span fiber loss ONLY (10 dB SMF / 15 dB SMF+DCF), NOT pre-loop MUX loss.
+      const inLoopEdfaGain = spanFiberLoss;
+      const demuxLoss = 2.0;
+      const connMargin = 1.0;
+      const rxPowerCh = pLaunchCh - demuxLoss - connMargin; // Post-EDFA losses do not alter OSNR
+
+      // Dual-pol ASE: P_ASE = 2*n_sp*(G-1)*h*nu*B_ref ~= F_n*G*h*nu*B_ref => h*nu*B_ref ~= -57.93 dBm (~ -58 dBm)
+      const qNoiseFloorDbm = 10 * Math.log10((H * centerFreqHz * B_REF) / 1e-3);
+      const osnrDb = pLaunchCh - spanFiberLoss - nf - 10 * Math.log10(spans) - qNoiseFloorDbm;
+
+      const dispLimitKm = 104000 / (Math.abs(D_SMF) * bitrate * bitrate);
+      const rawDisp = D_SMF * totalSmf;
+      const netDisp = useDcf ? 0 : rawDisp;
+      const dcfNeeded = Math.abs((D_SMF * smfLen) / D_DCF);
+
+      const alerts = [];
+      if (!useDcf && totalSmf > dispLimitKm) {
+        alerts.push({
+          cls: 'danger',
+          msg: `CRITICAL DISPERSION ALERT: ${totalSmf} km uncompensated SMF exceeds the ~${dispLimitKm.toFixed(1)} km 1-dB NRZ dispersion limit at ${bitrate} Gbps. Expect severe eye closure unless you insert ${dcfNeeded.toFixed(2)} km of DCF per span!`
+        });
+      }
+      if (bitrate >= 40) {
+        alerts.push({
+          cls: 'warn',
+          msg: `40 Gbps on 100 GHz Grid: Spectral margins are tight; keep WDM MUX/DEMUX bandwidth around 65–75 GHz (Bessel 2nd order) and watch adjacent-channel crosstalk.`
+        });
+      }
+      if (pLaunchCh > 3) {
+        alerts.push({
+          cls: 'warn',
+          msg: `HIGH FIBER LAUNCH POWER (Post-MUX ${pLaunchCh.toFixed(1)} dBm/ch -> ${pTotalLaunchDbm.toFixed(2)} dBm aggregate / ${pTotalLaunchMw.toFixed(1)} mW): Kerr nonlinearities (SPM/XPM/FWM) will degrade Q-Factor, especially on Channel 16 (one of the two center channels Ch 16–17).`
+        });
+      }
+      if (osnrDb < 18) {
+        alerts.push({
+          cls: 'warn',
+          msg: `LOW ANALYTICAL OSNR (${osnrDb.toFixed(2)} dB): Noise-limited regime. Increase Tx output power or reduce span loss / NF.`
+        });
+      }
+      if (alerts.length === 0) {
+        alerts.push({
+          cls: 'ok',
+          msg: `HEALTHY OPERATING POINT: Net dispersion (${netDisp.toFixed(1)} ps/nm), Analytical OSNR (${osnrDb.toFixed(2)} dB), Tx Output (${pCh.toFixed(1)} dBm/ch), Post-MUX Launch (${pLaunchCh.toFixed(1)} dBm/ch), and In-Loop EDFA Gain (${inLoopEdfaGain.toFixed(1)} dB) are well inside safe DWDM limits.`
+        });
+      }
+
+      document.getElementById('alerts').innerHTML = alerts
+        .map(a => `<div class="alert ${a.cls}">${a.msg}</div>`)
+        .join('');
+
+      const kpiData = [
+        { label: 'Aggregate Capacity', num: `${N_CH * bitrate} Gbps`, sub: `32 ch × ${bitrate} Gbps` },
+        { label: 'Tx vs Post-MUX Power', num: `${pCh.toFixed(1)} / ${pLaunchCh.toFixed(1)} dBm`, sub: `Agg: +${pTotalTxDbm.toFixed(2)} / +${pTotalLaunchDbm.toFixed(2)} dBm` },
+        { label: 'In-Loop EDFA Gain', num: `${inLoopEdfaGain.toFixed(1)} dB`, sub: `Matches span loss only | NF: ${nf.toFixed(1)} dB` },
+        { label: 'Analytical OSNR (0.1 nm)', num: `${osnrDb.toFixed(2)} dB`, sub: `Post-EDFA Rx: ${rxPowerCh.toFixed(1)} dBm/ch (no OSNR change)` },
+        { label: 'Net Dispersion', num: `${netDisp.toFixed(1)} ps/nm`, sub: `1-dB NRZ limit: ${dispLimitKm.toFixed(1)} km` },
+        { label: 'SMF / Physical Fiber', num: `${totalSmf} / ${totalPhysicalKm.toFixed(0)} km`, sub: useDcf ? `DCF: ${dcfKm.toFixed(1)} km/loop` : `DCF OFF (needs ${dcfNeeded.toFixed(1)} km/span)` }
+      ];
+      document.getElementById('kpis').innerHTML = kpiData
+        .map(k => `<div class="kpi"><div class="label">${k.label}</div><div class="num">${k.num}</div><div class="sub">${k.sub}</div></div>`)
+        .join('');
+
+      let rowsHtml = '';
+      for (let ch = 1; ch <= N_CH; ch++) {
+        const fThz = F_START + (ch - 1) * (DF_GHZ / 1000.0);
+        const lamNm = (C / (fThz * 1e12)) * 1e9;
+        const dLoc = D_SMF + SLOPE * (lamNm - 1550.0);
+        const dTot = dLoc * totalSmf;
+        const isTarget = ch === 1 || ch === 16 || ch === 32;
+        const role = ch === 1 ? 'Monitored Ch 1 (Edge)' : ch === 16 ? 'Monitored Ch 16 (Center Pair Ch 16–17)' : ch === 32 ? 'Monitored Ch 32 (Edge)' : 'Active WDM Channel';
+        rowsHtml += `<tr class="${isTarget ? 'highlight' : ''}">
+          <td>${ch}</td>
+          <td>${fThz.toFixed(4)}</td>
+          <td>${lamNm.toFixed(4)}</td>
+          <td>${dLoc.toFixed(3)}</td>
+          <td>${dTot.toFixed(1)}</td>
+          <td>${role}</td>
+        </tr>`;
+      }
+      document.getElementById('gridBody').innerHTML = rowsHtml;
+    }
+
+    update();
+  </script>
+</body>
+</html>

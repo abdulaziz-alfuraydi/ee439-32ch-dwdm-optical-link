@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowDash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="560" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Header -->
+  <text x="640" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">
+    EE439: 32-Channel DWDM Optical Fiber Communication System (OptiSystem Reference Architecture)
+  </text>
+  <text x="640" y="60" text-anchor="middle" font-size="13" fill="#475569">
+    ITU-T G.694.1 Extended C-band Grid: 193.1 – 196.2 THz (~1528–1552.5 nm, 100 GHz) | 10 Gbps NRZ/ch (320 Gbps) | 50 km SMF + In-Loop EDFA
+  </text>
+
+  <!-- Stage Banners -->
+  <rect x="28" y="82" width="286" height="330" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="171" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1. TRANSMITTER SECTION</text>
+
+  <rect x="332" y="82" width="440" height="330" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="552" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">2. OPTICAL FIBER LINK &amp; AMPLIFICATION</text>
+
+  <rect x="790" y="82" width="462" height="330" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1021" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">3. RECEIVER &amp; BER ANALYSIS (Ch 1, 16, 32)</text>
+
+  <!-- Transmitter Block -->
+  <g filter="url(#shadow)">
+    <rect x="46" y="165" width="142" height="120" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="117" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">WDM Transmitter</text>
+    <text x="117" y="212" text-anchor="middle" font-size="11" fill="#334155">32 Channels</text>
+    <text x="117" y="229" text-anchor="middle" font-size="11" fill="#334155">193.1 THz + 100 GHz</text>
+    <text x="117" y="246" text-anchor="middle" font-size="11" fill="#334155">NRZ | 10 Gbps/ch</text>
+    <text x="117" y="263" text-anchor="middle" font-size="11" fill="#0369a1" font-weight="600">Power: 0 dBm/ch</text>
+  </g>
+
+  <!-- MUX Block -->
+  <g filter="url(#shadow)">
+    <polygon points="224,155 298,185 298,265 224,295" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <text x="260" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">WDM</text>
+    <text x="260" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">MUX</text>
+    <text x="260" y="252" text-anchor="middle" font-size="10.5" fill="#475569">32 x 1</text>
+  </g>
+
+  <!-- 32 lines Tx -> MUX -->
+  <line x1="188" y1="190" x2="222" y2="190" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="188" y1="225" x2="222" y2="225" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="188" y1="260" x2="222" y2="260" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="205" y="213" text-anchor="middle" font-size="10" fill="#475569">32 ch</text>
+
+  <!-- Loop Control dashed container -->
+  <rect x="348" y="132" width="408" height="190" rx="10" fill="#ffffff" fill-opacity="0.65" stroke="#059669" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <text x="552" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">
+    Loop Control (N = 1 for 50 km baseline; N = 2..4 for distance sweep)
+  </text>
+
+  <!-- SMF Fiber -->
+  <g filter="url(#shadow)">
+    <rect x="366" y="180" width="128" height="90" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <text x="430" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Optical Fiber (SMF)</text>
+    <text x="430" y="223" text-anchor="middle" font-size="11" fill="#334155">L = 50 km</text>
+    <text x="430" y="240" text-anchor="middle" font-size="11" fill="#334155">&#945; = 0.2 dB/km</text>
+    <text x="430" y="257" text-anchor="middle" font-size="11" fill="#334155">D = 16.75 ps/nm&#183;km</text>
+  </g>
+
+  <!-- Optional DCF -->
+  <g filter="url(#shadow)">
+    <rect x="518" y="180" width="106" height="90" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="571" y="203" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">DCF (Optional)</text>
+    <text x="571" y="220" text-anchor="middle" font-size="10.5" fill="#334155">For &gt;50 km / 40G</text>
+    <text x="571" y="237" text-anchor="middle" font-size="10.5" fill="#334155">L = 10 km</text>
+    <text x="571" y="254" text-anchor="middle" font-size="10.5" fill="#334155">D = -83.75</text>
+  </g>
+
+  <!-- EDFA -->
+  <g filter="url(#shadow)">
+    <polygon points="650,182 736,225 650,268" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+    <text x="680" y="222" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">EDFA</text>
+    <text x="680" y="239" text-anchor="middle" font-size="10" fill="#334155">G=10/15 dB</text>
+    <text x="692" y="286" text-anchor="middle" font-size="10.5" fill="#065f46" font-weight="600">NF = 4.5 dB</text>
+  </g>
+
+  <!-- Link arrows -->
+  <line x1="298" y1="225" x2="364" y2="225" stroke="#0369a1" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <line x1="494" y1="225" x2="516" y2="225" stroke="#0369a1" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <line x1="624" y1="225" x2="648" y2="225" stroke="#0369a1" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+
+  <!-- Loopback arrow -->
+  <path d="M 738 225 L 748 225 L 748 302 L 356 302 L 356 225" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- DEMUX -->
+  <g filter="url(#shadow)">
+    <polygon points="808,185 882,155 882,295 808,265" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+    <text x="846" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">WDM</text>
+    <text x="846" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">DEMUX</text>
+    <text x="846" y="252" text-anchor="middle" font-size="10.5" fill="#475569">1 x 32</text>
+  </g>
+
+  <line x1="736" y1="225" x2="806" y2="225" stroke="#0369a1" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+
+  <!-- 3 Receiver Chains (Ch 1, Ch 16, Ch 32) -->
+  <!-- Ch 1 -->
+  <g filter="url(#shadow)">
+    <rect x="920" y="132" width="150" height="62" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="995" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Ch 1 Receiver (193.1 THz)</text>
+    <text x="995" y="170" text-anchor="middle" font-size="10" fill="#475569">PIN + LPF Bessel + 3R</text>
+    <text x="995" y="185" text-anchor="middle" font-size="9.5" fill="#64748b">(or Optical Receiver + 3R)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1102" y="136" width="132" height="54" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="1168" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">BER Analyzer 1</text>
+    <text x="1168" y="177" text-anchor="middle" font-size="10" fill="#78350f">Q, Min BER, Eye</text>
+  </g>
+
+  <!-- Ch 16 -->
+  <g filter="url(#shadow)">
+    <rect x="920" y="212" width="150" height="62" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="995" y="233" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Ch 16 Receiver (194.6 THz)</text>
+    <text x="995" y="250" text-anchor="middle" font-size="10" fill="#475569">PIN + LPF Bessel + 3R</text>
+    <text x="995" y="265" text-anchor="middle" font-size="9.5" fill="#64748b">Center Pair (Ch 16–17)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1102" y="216" width="132" height="54" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="1168" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">BER Analyzer 16</text>
+    <text x="1168" y="257" text-anchor="middle" font-size="10" fill="#78350f">Q, Min BER, Eye</text>
+  </g>
+
+  <!-- Ch 32 -->
+  <g filter="url(#shadow)">
+    <rect x="920" y="292" width="150" height="62" rx="7" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="995" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Ch 32 Receiver (196.2 THz)</text>
+    <text x="995" y="330" text-anchor="middle" font-size="10" fill="#475569">PIN + LPF Bessel + 3R</text>
+    <text x="995" y="345" text-anchor="middle" font-size="9.5" fill="#64748b">Edge Band (1527.99 nm)</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1102" y="296" width="132" height="54" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="1168" y="319" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">BER Analyzer 32</text>
+    <text x="1168" y="337" text-anchor="middle" font-size="10" fill="#78350f">Q, Min BER, Eye</text>
+  </g>
+
+  <!-- DEMUX -> Rx -> BER arrows -->
+  <path d="M 882 175 L 902 175 L 902 163 L 918 163" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="882" y1="243" x2="918" y2="243" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 882 280 L 902 280 L 902 323 L 918 323" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <line x1="1070" y1="163" x2="1100" y2="163" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="1070" y1="243" x2="1100" y2="243" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="1070" y1="323" x2="1100" y2="323" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <text x="1085" y="154" text-anchor="middle" font-size="9" fill="#64748b">3 ports</text>
+  <text x="1085" y="234" text-anchor="middle" font-size="9" fill="#64748b">3 ports</text>
+  <text x="1085" y="314" text-anchor="middle" font-size="9" fill="#64748b">3 ports</text>
+
+  <!-- Optical Monitors Row (OSA & WDM Analyzer) -->
+  <rect x="28" y="432" width="1224" height="106" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="640" y="454" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">
+    4. OPTICAL MONITORING &amp; SPECTRUM / OSNR DIAGNOSTIC TAPS
+  </text>
+
+  <g filter="url(#shadow)">
+    <rect x="210" y="468" width="215" height="54" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="317" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">OSA 1 (Tx Output)</text>
+    <text x="317" y="508" text-anchor="middle" font-size="10.5" fill="#475569">Verify 32-ch 100 GHz Comb</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="530" y="468" width="235" height="54" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="647" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">WDM Analyzer (Post-EDFA)</text>
+    <text x="647" y="508" text-anchor="middle" font-size="10.5" fill="#475569">Signal Power, Noise Power, OSNR</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="468" width="215" height="54" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="967" y="490" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">OSA 2 (Post-EDFA)</text>
+    <text x="967" y="508" text-anchor="middle" font-size="10.5" fill="#475569">ASE Noise Floor &amp; Tilt Check</text>
+  </g>
+
+  <!-- Tap lines from optical bus to monitors -->
+  <circle cx="317" cy="225" r="4" fill="#7c3aed"/>
+  <path d="M 317 229 L 317 466" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+
+  <circle cx="775" cy="225" r="4" fill="#7c3aed"/>
+  <path d="M 775 229 L 775 400 L 647 400 L 647 466" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+  <path d="M 775 400 L 967 400 L 967 466" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowDash)"/>
+</svg>
