@@ -1,5 +1,7 @@
 # 32-Channel Extended C-Band DWDM Optical Fiber Link (`EE 439`)
 
+[![EE 439 DWDM CI](https://github.com/abdulaziz-alfuraydi/ee439-32ch-dwdm-optical-link/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulaziz-alfuraydi/ee439-32ch-dwdm-optical-link/actions/workflows/ci.yml)
+
 **Author:** Abdulaziz Mohammed Alfuraydi — B.Sc. Electrical Engineering (Communications & Electronics), Majmaah University (Expected Jan 2027)  
 **Interactive Tool:** [Launch Live DWDM Link-Budget Calculator](https://abdulaziz-alfuraydi.github.io/ee439-32ch-dwdm-optical-link/)  
 **Standards & Stack:** `ITU-T G.694.1` · `OptiSystem 24` · `Python (NumPy, SciPy, Matplotlib)` · `MATLAB`
@@ -22,9 +24,9 @@
 
 | Evaluation Case | Configuration | Analytical / Simulated Key Metrics |
 | :--- | :--- | :--- |
-| **Analytical Link Budget (`Python`)** | `32` ch, `0 dBm/ch` TX (`-2.0 dBm/ch` post-MUX CW; `-5.29 dBm/ch` NRZ effective), `NF = 4.5 dB` | 1-span OSNR: **`41.43 dB` (CW)** / **`38.21 dB` (NRZ-adjusted)**; 4-span OSNR: `~35.41 dB` (CW) |
-| **50 km Baseline (`OptiSystem 24`)** | `10 Gbps` NRZ, uncompensated `50 km` SMF | `Q_Ch1 = 14.64`, **`Q_Ch16 = 14.75`**, `Q_Ch32 = 14.29`; avg **`OSNR = 38.25 dB`** (`ΔOSNR = 0.18 dB` flatness — **`0.04 dB`** from NRZ theory) |
-| **Dispersion Reach (`100–240 km`)** | Uncompensated `100 km` vs. `10 km` slope-matched DCF + `15 dB` EDFA per loop | Uncompensated `100 km` fails (`Q_Ch16 = 3.25`, `BER = 5.11e-4`); DCF restores **`Q_Ch16 = 34.88`** (`120 km`) and **`Q_Ch16 = 29.47`** (`240 km`) |
+| **Analytical Link Budget (`Python`)** | `32` ch, `0 dBm/ch` TX (`-2.0 dBm/ch` post-MUX CW; `~ -5.29 dBm/ch` NRZ effective), `NF = 4.5 dB` | 1-span OSNR: **`41.43 dB` (CW)** / **`~38.14 dB` (NRZ effective estimate)**; 4-span OSNR: `~35.41 dB` (CW) |
+| **50 km Baseline (`OptiSystem 24`)** | `10 Gbps` NRZ, uncompensated `50 km` SMF | `Q_Ch1 = 14.64`, **`Q_Ch16 = 14.75`**, `Q_Ch32 = 14.29`; avg **`OSNR = 38.25 dB`** (`ΔOSNR = 0.18 dB` flatness; cross-checked within `~0.11 dB` of NRZ analytical estimate) |
+| **Dispersion Reach (`100–240 km`)** | Uncompensated `100 km` vs. `4 × (50 km SMF + 10 km slope-matched DCF + 15 dB EDFA)` | Uncompensated `100 km` fails (`Q_Ch16 = 3.25`, `BER = 5.11e-4`); 2 spans (`120 km` total) restore **`Q_Ch16 = 34.88`** and 4 spans (`200 km SMF + 40 km DCF = 240 km` total) sustain **`Q_Ch16 = 29.47`** |
 | **ASE vs. Kerr Nonlinearity (`120 km`)** | Launch power sweep `-9` to `+6 dBm/ch` | `Q_Ch16` climbs `11.98` (`-9 dBm`) → `34.88` (`0 dBm`) → peaks **`44.56`** at **`+3 dBm/ch`**, then rolls back to `32.90` at `+6 dBm/ch` due to SPM/XPM/FWM |
 | **`1.28 Tbps` (`40 Gbps` NRZ) Scaling** | `150 km SMF + 30 km DCF = 180 km` total fiber | Verified across edge and center channels: `Q = 15.09 / 11.53 / 17.08` (`OSNR = 27.01 dB`) |
 
@@ -50,6 +52,7 @@
 ```bash
 pip install -r requirements.txt
 python scripts/dwdm_link_budget_calc.py
+python -m unittest discover -s tests -v
 ```
 
 - `index.html` — Standalone interactive browser-based DWDM link-budget calculator.
